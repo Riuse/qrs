@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PMM Platform</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar glass">
+      <div class="brand">
+        <h1>PMM Platform</h1>
+        <p>Митапы • QR-учёт • Мерч</p>
+      </div>
+      <div id="headerGuest" class="auth-group">
+        <button id="showLoginTab" class="btn btn-ghost">Вход</button>
+        <button id="showRegisterTab" class="btn btn-ghost">Регистрация</button>
+      </div>
+      <div id="headerUser" class="header-user-row hidden">
+        <div class="user-chips">
+          <span id="headerUserEmail" class="chip"></span>
+          <span id="headerUserRole" class="chip"></span>
+          <span id="headerUserPoints" class="chip chip-accent"></span>
+        </div>
+        <button id="logoutBtn" class="btn btn-ghost">Выйти</button>
+      </div>
+    </header>
+
+    <div id="authPanel" class="panel glass">
+      <div class="section-head">
+        <button id="showLoginTab" class="btn btn-ghost">Войти</button>
+        <button id="showRegisterTab" class="btn btn-ghost">Создать аккаунт</button>
+      </div>
+      <form id="loginForm" class="form-stack">
+        <p class="hint">После регистрации проверьте почту для подтверждения.</p>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Пароль" required>
+        <button type="submit" class="btn full-width">Войти</button>
+      </form>
+      <form id="registerForm" class="form-stack hidden">
+        <input type="text" name="name" placeholder="Имя" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Пароль" required>
+        <button type="submit" class="btn full-width">Создать аккаунт</button>
+      </form>
+    </div>
+
+    <section id="catalogPanel" class="panel glass hidden">
+      <div class="section-head">
+        <h2>Каталог митапов</h2>
+        <div class="filters-inline">
+          <button id="refreshEvents" class="btn btn-ghost">↻ Обновить</button>
+          <button id="applyEventFilters" class="btn">Применить</button>
+        </div>
+      </div>
+      <div class="filters">
+        <input type="text" id="filterCity" placeholder="Город">
+        <input type="text" id="filterTopic" placeholder="Тематика">
+        <input type="date" id="filterDateFrom">
+        <input type="date" id="filterDateTo">
+      </div>
+      <div id="eventsGrid" class="cards"></div>
+    </section>
+
+    <div id="participantPanels" class="panel-grid hidden">
+      <section class="panel glass">
+        <div class="section-head"><h2>Мои билеты</h2><button id="refreshRegs" class="btn btn-ghost">↻</button></div>
+        <div id="registrationsList" class="cards"></div>
+      </section>
+      <section class="panel glass">
+        <div class="section-head"><h2>История</h2></div>
+        <div id="historyList" class="cards"></div>
+      </section>
+      <section class="panel glass">
+        <div class="section-head"><h2>Метрики</h2><button id="refreshDashboard" class="btn btn-ghost">↻</button></div>
+        <div class="stats">
+          <div class="stat"><p>Регистраций</p><strong id="statRegistered">0</strong></div>
+          <div class="stat"><p>Посещено</p><strong id="statAttended">0</strong></div>
+          <div class="stat"><p>Сумма заказов</p><strong id="statSales">0 баллов</strong></div>
+        </div>
+        <h3>Мои заказы</h3>
+        <div id="ordersList" class="cards"></div>
+      </section>
+    </div>
+
+    <section id="merchPanel" class="panel glass hidden">
+      <div class="section-head">
+        <h2>Мерч-магазин</h2>
+        <div class="filters-inline">
+          <input type="text" id="merchCategory" placeholder="Фильтр" style="min-height:auto;width:auto">
+          <button id="applyMerchFilter" class="btn">Применить</button>
+        </div>
+      </div>
+      <div id="merchGrid" class="cards"></div>
+      <h3>Корзина</h3>
+      <div id="cartList" class="stack"></div>
+      <div class="row" style="margin-top:12px">
+        <button id="checkoutBtn" class="btn full-width">Оформить заказ</button>
+      </div>
+    </section>
+
+    <section id="organizerProfilePanel" class="panel glass hidden">
+      <h2>Стать организатором</h2>
+      <p class="hint">Заполните профиль, чтобы управлять событиями и мерчем.</p>
+      <form id="organizerProfileForm" class="form-stack">
+        <input type="text" name="display_name" placeholder="Отображаемое имя" required>
+        <input type="text" name="organization" placeholder="Организация">
+        <button type="submit" class="btn full-width">Сохранить профиль</button>
+      </form>
+    </section>
+
+    <div id="organizerPanels" class="hidden">
+      <div class="org-grid">
+        <section class="panel glass">
+          <div class="section-head"><h2>Новое событие</h2></div>
+          <form id="eventCreateForm" class="form-stack">
+            <input type="text" name="title" placeholder="Название" required>
+            <input type="datetime-local" name="date" required>
+            <input type="text" name="location" placeholder="Место" required>
+            <input type="number" name="capacity" placeholder="Мест" required>
+            <input type="text" name="city" placeholder="Город">
+            <input type="text" name="topic" placeholder="Тематика">
+            <textarea name="description" placeholder="Описание"></textarea>
+            <label class="checkbox-label"><input type="checkbox" name="publish_now"> Опубликовать сразу</label>
+            <button type="submit" class="btn full-width">Создать</button>
+          </form>
+        </section>
+        <section class="panel glass">
+          <div class="section-head"><h2>Добавить товар</h2></div>
+          <form id="merchCreateForm" class="form-stack">
+            <input type="text" name="name" placeholder="Название" required>
+            <input type="number" name="price" placeholder="Цена (баллы)" required>
+            <input type="number" name="stock" placeholder="Остаток" required>
+            <input type="text" name="category" placeholder="Категория">
+            <textarea name="description" placeholder="Описание"></textarea>
+            <label class="file-label">📷 Фото<input type="file" name="image" accept="image/*" class="file-input"></label>
+            <button type="submit" class="btn full-width">Добавить товар</button>
+          </form>
+        </section>
+        <section class="panel glass">
+          <div class="section-head"><h2>Сканировать QR</h2></div>
+          <div id="scanner" class="scanner"></div>
+          <div class="row">
+            <button id="startScannerBtn" class="btn">📷 Камера</button>
+            <button id="stopScannerBtn" class="btn btn-ghost">⏹ Стоп</button>
+          </div>
+          <div id="scanResult" style="margin-top:10px"></div>
+        </section>
+      </div>
+
+      <div class="panel-grid" style="margin-top:16px">
+        <section class="panel glass">
+          <h2>Созданные события</h2>
+          <div id="organizerEventsList" class="cards"></div>
+        </section>
+        <section class="panel glass">
+          <h2>Список товаров</h2>
+          <div id="organizerMerchList" class="cards"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalOverlay" class="modal hidden">
+    <div class="modal-card glass">
+      <button id="closeModalBtn" class="modal-close">×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <script src="app.js"></script>
+</body>
+</html>
